@@ -1,0 +1,9 @@
+node_modules
+.next
+.env.local
+.env*.local
+coverage
+dist
+out
+supabase/.branches
+supabase/.temp

@@ -1,0 +1,303 @@
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+
+@media (prefers-reduced-motion: reduce) {
+  *,
+  *::before,
+  *::after {
+    animation-duration: 0.01ms !important;
+    animation-iteration-count: 1 !important;
+    transition-duration: 0.01ms !important;
+  }
+}
+
+body {
+  @apply bg-secondary text-gray-900 transition-colors duration-200 dark:bg-gray-950 dark:text-gray-100;
+}
+
+a {
+  @apply text-primary hover:underline;
+}
+
+/* Buttons: no underline on hover; color change only */
+a.btn,
+button.btn {
+  @apply no-underline hover:no-underline;
+}
+
+@keyframes scroll-ticker {
+  0% {
+    transform: translateX(0);
+  }
+  100% {
+    transform: translateX(-50%);
+  }
+}
+
+@keyframes shimmer {
+  0% {
+    transform: translateX(-100%);
+  }
+  100% {
+    transform: translateX(100%);
+  }
+}
+
+/* Pulsing red live indicator – disabled when prefers-reduced-motion */
+@media (prefers-reduced-motion: no-preference) {
+  @keyframes pulse-live {
+    0%,
+    100% {
+      opacity: 1;
+      transform: scale(1);
+    }
+    50% {
+      opacity: 0.7;
+      transform: scale(1.15);
+    }
+  }
+  .animate-pulse-live {
+    animation: pulse-live 1.5s ease-in-out infinite;
+  }
+}
+
+@layer components {
+  /* Buttons */
+  .btn {
+    @apply no-underline hover:no-underline inline-flex items-center justify-center rounded-xl px-5 py-2.5 text-sm font-semibold transition-colors focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-primary focus-visible:ring-offset-2 disabled:cursor-not-allowed disabled:opacity-60;
+  }
+  .btn-primary {
+    @apply bg-primary text-white hover:bg-emerald-700 hover:text-white;
+  }
+  .btn-secondary {
+    @apply border border-gray-300 bg-white text-gray-800 hover:bg-gray-50 hover:text-gray-900 dark:border-gray-600 dark:bg-gray-800 dark:text-gray-200 dark:hover:bg-gray-700 dark:hover:text-gray-100;
+  }
+  .btn-cta-primary {
+    @apply btn btn-primary rounded-full px-4 py-2 text-sm min-h-[44px] shadow-cta-primary;
+  }
+  .btn-cta-secondary {
+    @apply btn btn-secondary rounded-full px-4 py-2 text-sm;
+  }
+
+  /* Typography */
+  .heading-page {
+    @apply text-2xl font-bold text-gray-900 dark:text-gray-100 md:text-3xl;
+  }
+  .heading-section {
+    @apply text-xl font-semibold text-gray-900 dark:text-gray-100 md:text-2xl;
+  }
+  .heading-subsection {
+    @apply text-lg font-semibold text-gray-900 dark:text-gray-100;
+  }
+  .eyebrow {
+    @apply text-xs font-semibold uppercase tracking-[0.18em] text-primary;
+  }
+  .lead {
+    @apply text-base text-gray-700 dark:text-gray-300 md:text-lg;
+  }
+  .body {
+    @apply text-sm text-gray-600 dark:text-gray-400 md:text-base;
+  }
+  .caption {
+    @apply text-xs text-gray-500 dark:text-gray-400;
+  }
+  .section {
+    @apply space-y-4 md:space-y-6;
+  }
+
+  /* Cards and surfaces */
+  .card {
+    @apply rounded-xl border border-gray-200 bg-white shadow-sm dark:border-gray-700 dark:bg-gray-900;
+  }
+  .card-elevated {
+    @apply rounded-2xl border border-gray-200 bg-white shadow-soft dark:border-gray-700 dark:bg-gray-900 dark:shadow-none;
+  }
+
+  /* Admin: uniform tables, badges, and actions */
+  .admin-table {
+    @apply w-full text-sm;
+  }
+  .admin-table th {
+    @apply border-b border-gray-200 py-3 px-4 text-left font-medium text-gray-500 dark:border-gray-700 dark:text-gray-400;
+  }
+  .admin-table td {
+    @apply border-b border-gray-200 py-3 px-4 text-gray-900 last:border-b-0 dark:border-gray-700 dark:text-gray-100;
+  }
+  .admin-table tbody tr:last-child td {
+    @apply border-b-0;
+  }
+  /* Streamlined admin tables: sticky header, row hover, clearer scan */
+  .admin-table-streamlined thead th {
+    @apply sticky top-0 z-10 bg-gray-50 dark:bg-gray-900;
+  }
+  .admin-table-streamlined tbody tr {
+    @apply transition-colors duration-100;
+  }
+  .admin-table-streamlined tbody tr:hover {
+    @apply bg-gray-50/80 dark:bg-gray-800/50;
+  }
+  /* Filter bar: one row, clear labels, easy to scan */
+  .admin-filters {
+    @apply flex flex-wrap items-center gap-4 rounded-lg border border-gray-200 bg-gray-50/80 px-4 py-3 text-sm dark:border-gray-700 dark:bg-gray-800/50;
+  }
+  .admin-filters-heading {
+    @apply w-full text-left text-sm font-semibold uppercase tracking-wide text-gray-600 dark:text-gray-400 md:w-auto md:border-r md:border-gray-300 md:pr-4 md:mr-2 dark:md:border-gray-600;
+  }
+  .admin-filters-label {
+    @apply font-medium text-gray-500 dark:text-gray-400;
+  }
+  .admin-filters-input {
+    @apply rounded-lg border border-gray-300 bg-white px-3 py-2 text-sm focus:border-primary focus:outline-none focus:ring-1 focus:ring-primary dark:border-gray-600 dark:bg-gray-800 dark:text-gray-100;
+  }
+  /* Horizontal scroll aids for wide admin tables */
+  .admin-table-scroll-track {
+    @apply h-3 shrink-0;
+  }
+  .admin-table-scroll-track::-webkit-scrollbar {
+    height: 6px;
+  }
+  .admin-table-scroll-track::-webkit-scrollbar-track {
+    @apply bg-gray-100 dark:bg-gray-800;
+  }
+  .admin-table-scroll-track::-webkit-scrollbar-thumb {
+    @apply rounded-full bg-gray-300 dark:bg-gray-600;
+  }
+  .admin-table-scroll-btn {
+    @apply absolute top-1/2 z-20 flex h-10 w-10 -translate-y-1/2 items-center justify-center rounded-full border border-gray-200 bg-white/95 text-lg font-medium text-gray-600 shadow-md transition-all hover:bg-white hover:text-gray-900 focus:outline-none focus:ring-2 focus:ring-primary dark:border-gray-600 dark:bg-gray-800/95 dark:text-gray-300 dark:hover:bg-gray-800 dark:hover:text-gray-100;
+  }
+  .admin-table-scroll-btn-left {
+    @apply left-2;
+  }
+  .admin-table-scroll-btn-right {
+    @apply right-2;
+  }
+  .admin-badge {
+    @apply inline-flex rounded-full px-2.5 py-0.5 text-xs font-medium;
+  }
+  .admin-badge-neutral {
+    @apply bg-gray-100 text-gray-700 dark:bg-gray-700 dark:text-gray-300;
+  }
+  .admin-badge-success {
+    @apply bg-emerald-100 text-emerald-800 dark:bg-emerald-900/40 dark:text-emerald-300;
+  }
+  .admin-badge-warning {
+    @apply bg-amber-100 text-amber-800 dark:bg-amber-900/40 dark:text-amber-300;
+  }
+  .admin-badge-danger {
+    @apply bg-red-100 text-red-800 dark:bg-red-900/40 dark:text-red-300;
+  }
+  .admin-btn {
+    @apply inline-flex items-center justify-center rounded-lg border border-gray-300 bg-white px-3 py-1.5 text-sm font-medium text-gray-700 transition-colors hover:bg-gray-50 focus:outline-none focus:ring-2 focus:ring-primary focus:ring-offset-2 disabled:opacity-60 dark:border-gray-600 dark:bg-gray-800 dark:text-gray-200 dark:hover:bg-gray-700;
+  }
+  /* Admin page shell: uniform vertical spacing */
+  .admin-page {
+    @apply space-y-5;
+  }
+
+  /* Site-wide top menu bar (Polymarket-inspired) */
+  .app-header {
+    @apply sticky top-0 z-50 border-b border-gray-200/80 bg-white/90 backdrop-blur-md dark:border-gray-800 dark:bg-gray-900/90;
+  }
+  .app-header-inner {
+    @apply mx-auto flex max-w-6xl items-center justify-between gap-2 px-4 py-3;
+  }
+  .header-nav-link {
+    @apply whitespace-nowrap font-medium text-primary transition-colors hover:underline hover:opacity-90 dark:text-primary;
+  }
+  .header-secondary-btn {
+    @apply btn btn-secondary rounded-full px-4 py-2 text-xs min-h-[44px];
+  }
+  .header-search-wrapper {
+    @apply min-w-0;
+  }
+  .header-search-input {
+    @apply w-full rounded-lg border border-gray-300 bg-white py-2 text-sm text-gray-900 placeholder-gray-500 focus:border-blue-500 focus:outline-none focus:ring-1 focus:ring-blue-500 dark:border-gray-600 dark:bg-gray-800 dark:text-gray-100 dark:placeholder-gray-400 dark:focus:border-blue-400 dark:focus:ring-blue-400;
+  }
+  .header-signup-btn {
+    @apply inline-flex items-center justify-center rounded-full bg-blue-600 px-4 py-2 text-sm font-semibold text-white transition-colors hover:bg-blue-700 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-blue-500 focus-visible:ring-offset-2 dark:focus-visible:ring-offset-gray-900;
+  }
+
+  /* Site-wide footer */
+  .app-footer {
+    @apply border-t border-gray-200 bg-white/80 text-sm text-gray-700 backdrop-blur dark:border-gray-800 dark:bg-gray-900/80 dark:text-gray-300;
+  }
+  .app-footer-inner {
+    @apply mx-auto flex max-w-6xl flex-col gap-8 px-4 py-8 md:flex-row md:items-start md:justify-between;
+  }
+  .app-footer-bottom {
+    @apply border-t border-gray-200 px-4 py-4 text-xs text-gray-500 dark:border-gray-800 dark:text-gray-400;
+  }
+  .app-footer-bottom-inner {
+    @apply mx-auto flex max-w-6xl flex-col gap-2 sm:flex-row sm:items-center sm:justify-between;
+  }
+  .footer-nav-group {
+    @apply space-y-2;
+  }
+  .footer-nav-heading {
+    @apply text-[11px] font-semibold uppercase tracking-[0.18em] text-gray-500 dark:text-gray-400;
+  }
+  .footer-nav-link {
+    @apply block rounded-sm text-primary no-underline transition-colors hover:no-underline hover:opacity-90 focus:outline-none focus:ring-2 focus:ring-primary focus:ring-offset-2 dark:focus:ring-offset-gray-900;
+  }
+
+  /* Dashboard (AutomatePro-style) layout */
+  .dashboard-topbar {
+    @apply backdrop-blur-sm;
+  }
+  .dashboard-topbar-btn {
+    @apply transition-colors;
+  }
+  .dashboard-main-content {
+    @apply bg-dashboard-bg dark:bg-gray-950;
+  }
+  .dashboard-status-section {
+    @apply border-b border-dashboard-border dark:border-gray-700;
+  }
+  .dashboard-task-table thead th {
+    @apply sticky top-0 z-10 border-b border-dashboard-border bg-gray-50 py-3 font-semibold dark:border-gray-700 dark:bg-gray-900;
+  }
+  .dashboard-task-table tbody td {
+    @apply border-b border-dashboard-border py-3 dark:border-gray-700;
+  }
+  .dashboard-task-table tbody tr {
+    @apply transition-colors duration-100;
+  }
+  .dashboard-task-table tbody tr:hover {
+    @apply bg-gray-50/80 dark:bg-gray-800/50;
+  }
+  .dashboard-task-table tbody tr {
+    min-height: 48px;
+  }
+}
+
+/* Hide scrollbar for ticker while keeping scroll */
+.scrollbar-hide {
+  scrollbar-width: none;
+  -ms-overflow-style: none;
+}
+.scrollbar-hide::-webkit-scrollbar {
+  display: none;
+}
+
+/* Create market form: remove number input spinner boxes (focusable but not typeable) */
+.create-market-form input[type="number"] {
+  -moz-appearance: textfield;
+  appearance: textfield;
+}
+.create-market-form input[type="number"]::-webkit-outer-spin-button,
+.create-market-form input[type="number"]::-webkit-inner-spin-button {
+  -webkit-appearance: none;
+  appearance: none;
+  margin: 0;
+}
+
+/* Primary CTA hover emphasis (respects prefers-reduced-motion) */
+@media (prefers-reduced-motion: no-preference) {
+  .btn-primary:hover,
+  .btn-cta-primary:hover {
+    filter: brightness(1.1);
+    transform: scale(1.02);
+  }
+}
