@@ -116,10 +116,10 @@ If you didn’t set `NEXT_PUBLIC_SITE_URL` before the first deploy:
 
 Your `vercel.json` defines two crons:
 
-- `/api/cron/refresh-news` – refresh market news.
-- `/api/cron/update-likelihood` – update likelihoods.
+- `/api/cron/refresh-news` – runs daily at 06:00 UTC to refresh market news.
+- `/api/cron/update-likelihood` – runs daily at 07:00 UTC to update likelihoods.
 
-On the **Vercel Hobby (free) plan**, cron jobs are available. Ensure `CRON_SECRET` is set in Vercel; Vercel will send it when invoking these routes. If `CRON_SECRET` is missing, the cron routes may respond with 401 until you add it and redeploy.
+**Hobby (free) limit:** Vercel only allows **one run per cron per day** on the free plan. The schedules are set to once daily; more frequent runs require the Pro plan. Ensure `CRON_SECRET` is set in Vercel so these routes accept Vercel’s cron requests; otherwise they may return 401.
 
 ---
 
